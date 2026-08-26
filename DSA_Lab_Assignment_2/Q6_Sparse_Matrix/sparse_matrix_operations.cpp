@@ -1,9 +1,209 @@
 #include <iostream>
 using namespace std;
-const int M=100;
-int makeTriplet(int A[M][M],int r,int c,int T[M][3]){int k=1;for(int i=0;i<r;i++)for(int j=0;j<c;j++)if(A[i][j]!=0){T[k][0]=i;T[k][1]=j;T[k][2]=A[i][j];k++;}T[0][0]=r;T[0][1]=c;T[0][2]=k-1;return k;}
-void print(int T[M][3]){for(int i=0;i<=T[0][2];i++)cout<<T[i][0]<<" "<<T[i][1]<<" "<<T[i][2]<<endl;}
-void transpose(int T[M][3],int R[M][3]){R[0][0]=T[0][1];R[0][1]=T[0][0];R[0][2]=T[0][2];int k=1;for(int col=0;col<T[0][1];col++)for(int i=1;i<=T[0][2];i++)if(T[i][1]==col){R[k][0]=T[i][1];R[k][1]=T[i][0];R[k][2]=T[i][2];k++;}}
-void add(int A[M][3],int B[M][3],int C[M][3]){if(A[0][0]!=B[0][0]||A[0][1]!=B[0][1]){C[0][2]=-1;return;}int i=1,j=1,k=1;while(i<=A[0][2]&&j<=B[0][2]){if(A[i][0]==B[j][0]&&A[i][1]==B[j][1]){int v=A[i][2]+B[j][2];if(v){C[k][0]=A[i][0];C[k][1]=A[i][1];C[k++][2]=v;}i++;j++;}else if(A[i][0]<B[j][0]||(A[i][0]==B[j][0]&&A[i][1]<B[j][1])){C[k][0]=A[i][0];C[k][1]=A[i][1];C[k++][2]=A[i][2];i++;}else{C[k][0]=B[j][0];C[k][1]=B[j][1];C[k++][2]=B[j][2];j++;}}while(i<=A[0][2]){C[k][0]=A[i][0];C[k][1]=A[i][1];C[k++][2]=A[i][2];i++;}while(j<=B[0][2]){C[k][0]=B[j][0];C[k][1]=B[j][1];C[k++][2]=B[j][2];j++;}C[0][0]=A[0][0];C[0][1]=A[0][1];C[0][2]=k-1;}
-void multiply(int A[M][3],int B[M][3],int C[M][3]){if(A[0][1]!=B[0][0]){C[0][2]=-1;return;}int R[M][M]={0};for(int i=1;i<=A[0][2];i++)for(int j=1;j<=B[0][2];j++)if(A[i][1]==B[j][0])R[A[i][0]][B[j][1]]+=A[i][2]*B[j][2];int k=1;for(int i=0;i<A[0][0];i++)for(int j=0;j<B[0][1];j++)if(R[i][j]){C[k][0]=i;C[k][1]=j;C[k++][2]=R[i][j];}C[0][0]=A[0][0];C[0][1]=B[0][1];C[0][2]=k-1;}
-int main(){int A[M][M]={0},B[M][M]={0},r1,c1,r2,c2;cin>>r1>>c1;for(int i=0;i<r1;i++)for(int j=0;j<c1;j++)cin>>A[i][j];cin>>r2>>c2;for(int i=0;i<r2;i++)for(int j=0;j<c2;j++)cin>>B[i][j];int TA[M][3],TB[M][3],R[M][3],S[M][3],P[M][3];makeTriplet(A,r1,c1,TA);makeTriplet(B,r2,c2,TB);cout<<"Transpose A:\n";transpose(TA,R);print(R);cout<<"Addition:\n";add(TA,TB,S);if(S[0][2]==-1)cout<<"Not possible\n";else print(S);cout<<"Multiplication:\n";multiply(TA,TB,P);if(P[0][2]==-1)cout<<"Not possible\n";else print(P);return 0;}
+
+void display(int a[100][3])
+{
+    for(int i = 0; i <= a[0][2]; i++)
+    {
+        cout << a[i][0] << " "
+             << a[i][1] << " "
+             << a[i][2] << endl;
+    }
+}
+
+void transpose(int a[100][3], int t[100][3])
+{
+    t[0][0] = a[0][1];
+    t[0][1] = a[0][0];
+    t[0][2] = a[0][2];
+
+    int k = 1;
+
+    for(int j = 0; j < a[0][1]; j++)
+    {
+        for(int i = 1; i <= a[0][2]; i++)
+        {
+            if(a[i][1] == j)
+            {
+                t[k][0] = a[i][1];
+                t[k][1] = a[i][0];
+                t[k][2] = a[i][2];
+
+                k++;
+            }
+        }
+    }
+}
+
+void addition(int a[100][3], int b[100][3], int c[100][3])
+{
+    int i = 1;
+    int j = 1;
+    int k = 1;
+
+    c[0][0] = a[0][0];
+    c[0][1] = a[0][1];
+
+    while(i <= a[0][2] && j <= b[0][2])
+    {
+        if(a[i][0] == b[j][0] && a[i][1] == b[j][1])
+        {
+            int x = a[i][2] + b[j][2];
+
+            if(x != 0)
+            {
+                c[k][0] = a[i][0];
+                c[k][1] = a[i][1];
+                c[k][2] = x;
+                k++;
+            }
+
+            i++;
+            j++;
+        }
+        else if(a[i][0] < b[j][0] ||
+               (a[i][0] == b[j][0] && a[i][1] < b[j][1]))
+        {
+            c[k][0] = a[i][0];
+            c[k][1] = a[i][1];
+            c[k][2] = a[i][2];
+
+            i++;
+            k++;
+        }
+        else
+        {
+            c[k][0] = b[j][0];
+            c[k][1] = b[j][1];
+            c[k][2] = b[j][2];
+
+            j++;
+            k++;
+        }
+    }
+
+    while(i <= a[0][2])
+    {
+        c[k][0] = a[i][0];
+        c[k][1] = a[i][1];
+        c[k][2] = a[i][2];
+
+        i++;
+        k++;
+    }
+
+    while(j <= b[0][2])
+    {
+        c[k][0] = b[j][0];
+        c[k][1] = b[j][1];
+        c[k][2] = b[j][2];
+
+        j++;
+        k++;
+    }
+
+    c[0][2] = k - 1;
+}
+
+void multiplication(int a[100][3], int b[100][3], int c[100][3])
+{
+    int temp[50][50] = {0};
+
+    for(int i = 1; i <= a[0][2]; i++)
+    {
+        for(int j = 1; j <= b[0][2]; j++)
+        {
+            if(a[i][1] == b[j][0])
+            {
+                int r = a[i][0];
+                int col = b[j][1];
+
+                temp[r][col] =
+                    temp[r][col] + a[i][2] * b[j][2];
+            }
+        }
+    }
+
+    int k = 1;
+
+    c[0][0] = a[0][0];
+    c[0][1] = b[0][1];
+
+    for(int i = 0; i < a[0][0]; i++)
+    {
+        for(int j = 0; j < b[0][1]; j++)
+        {
+            if(temp[i][j] != 0)
+            {
+                c[k][0] = i;
+                c[k][1] = j;
+                c[k][2] = temp[i][j];
+
+                k++;
+            }
+        }
+    }
+
+    c[0][2] = k - 1;
+}
+
+int main()
+{
+    int a[100][3];
+    int b[100][3];
+
+    int t[100][3];
+    int c[100][3];
+    int m[100][3];
+
+    cout << "Enter rows, columns and non zero elements of A: ";
+    cin >> a[0][0] >> a[0][1] >> a[0][2];
+
+    cout << "Enter triplet elements of A:" << endl;
+
+    for(int i = 1; i <= a[0][2]; i++)
+    {
+        cin >> a[i][0] >> a[i][1] >> a[i][2];
+    }
+
+    cout << "Enter rows, columns and non zero elements of B: ";
+    cin >> b[0][0] >> b[0][1] >> b[0][2];
+
+    cout << "Enter triplet elements of B:" << endl;
+
+    for(int i = 1; i <= b[0][2]; i++)
+    {
+        cin >> b[i][0] >> b[i][1] >> b[i][2];
+    }
+
+    cout << "\nTranspose of A:" << endl;
+
+    transpose(a, t);
+    display(t);
+
+    cout << "\nAddition of A and B:" << endl;
+
+    if(a[0][0] == b[0][0] && a[0][1] == b[0][1])
+    {
+        addition(a, b, c);
+        display(c);
+    }
+    else
+    {
+        cout << "Addition not possible";
+    }
+
+    cout << "\nMultiplication of A and B:" << endl;
+
+    if(a[0][1] == b[0][0])
+    {
+        multiplication(a, b, m);
+        display(m);
+    }
+    else
+    {
+        cout << "Multiplication not possible";
+    }
+
+    return 0;
+}
